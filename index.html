@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A simple weather dashboard with current conditions and a five-day forecast."
+    />
+    <title>Skycast — Weather dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Skycast home">
+          <span class="brand-mark" aria-hidden="true">✳</span>
+          <span>skycast</span>
+        </a>
+        <span class="topbar-note">YOUR LOCAL WEATHER, MADE SIMPLE</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A LITTLE LOOK OUTSIDE</p>
+        <h1 id="page-title">Weather, <span>where you are.</span></h1>
+        <p class="intro-copy">Search a city to see what today feels like and what the next few days may bring.</p>
+
+        <form class="search-form" id="search-form">
+          <label class="sr-only" for="city-input">City name</label>
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="city-input"
+            name="city"
+            type="search"
+            placeholder="Try a city, like Mumbai"
+            autocomplete="off"
+            minlength="2"
+            required
+          />
+          <button id="search-button" type="submit">
+            <span>Find weather</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </form>
+        <p class="search-hint">Tip: add a country to narrow it down, like “Springfield, US”.</p>
+      </section>
+
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+
+      <section class="weather-section" id="weather-section" aria-live="polite" hidden>
+        <div class="location-heading">
+          <div>
+            <p class="eyebrow">RIGHT NOW IN</p>
+            <h2 id="location-name">—</h2>
+            <p class="local-time" id="local-time">Local time —</p>
+          </div>
+          <div class="unit-toggle" aria-label="Temperature unit">
+            <button class="unit-button active" id="celsius-button" type="button" aria-pressed="true">°C</button>
+            <button class="unit-button" id="fahrenheit-button" type="button" aria-pressed="false">°F</button>
+          </div>
+        </div>
+
+        <article class="current-card">
+          <div class="current-main">
+            <div>
+              <p class="current-label" id="current-day">TODAY</p>
+              <p class="weather-icon" id="current-icon" aria-hidden="true">☀️</p>
+              <p class="condition" id="current-condition">—</p>
+            </div>
+            <p class="current-temperature" id="current-temperature">—°</p>
+          </div>
+          <div class="current-divider"></div>
+          <div class="current-details">
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">◌</span>
+              <span class="detail-copy"><span class="detail-label">FEELS LIKE</span><strong id="feels-like">—</strong></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">⌁</span>
+              <span class="detail-copy"><span class="detail-label">HUMIDITY</span><strong id="humidity">—</strong></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">↗</span>
+              <span class="detail-copy"><span class="detail-label">WIND</span><strong id="wind">—</strong></span>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon" aria-hidden="true">☂</span>
+              <span class="detail-copy"><span class="detail-label">RAIN</span><strong id="rain">—</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <section class="forecast-section" aria-labelledby="forecast-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PLAN A LITTLE AHEAD</p>
+              <h3 id="forecast-title">5-day forecast</h3>
+            </div>
+            <span class="forecast-caption">Highs &amp; lows</span>
+          </div>
+          <div class="forecast-grid" id="forecast-grid"></div>
+        </section>
+      </section>
+
+      <section class="empty-state" id="empty-state" aria-label="Getting started">
+        <div class="empty-sun" aria-hidden="true">☀</div>
+        <p>Your next forecast is one search away.</p>
+      </section>
+
+      <footer class="footer">
+        <span>Made for curious skies.</span>
+        <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+      </footer>
+    </main>
+  </body>
+</html>
